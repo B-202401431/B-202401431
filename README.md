@@ -1,6 +1,10 @@
-<h1 align="center">Hi, I'm Chandan Luhar</h1>
-<p align="center"><b>Software Engineering · AI/ML · Data Engineering</b></p>
-<p align="center">Engineering student | Google Student Ambassador 2026 | Problem solver</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/B-202401431/B-202401431/output/profile-header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/B-202401431/B-202401431/output/profile-header-light.svg" />
+    <img alt="Chandan Luhar — Software Engineering · AI/ML · Data Engineering" src="https://raw.githubusercontent.com/B-202401431/B-202401431/output/profile-header-light.svg" width="760" />
+  </picture>
+</p>
 
 ---
 
