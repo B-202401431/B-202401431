@@ -28,6 +28,72 @@ jobs:
             dist/github-snake.svg?palette=github-light
             dist/github-snake-dark.svg?palette=github-dark
 
+      - name: Add month, weekday and date range labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import re
+          import urllib.request
+          from pathlib import Path
+          from xml.sax.saxutils import escape
+          
+          query = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{date weekday}}}}}}"""
+          request = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query, "variables": {"login": os.environ["PROFILE_OWNER"]}}).encode(),
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Content-Type": "application/json", "User-Agent": "profile-contribution-calendar"},
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              data = json.load(response)
+          if data.get("errors"):
+              raise RuntimeError(data["errors"])
+          weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+          for path in Path("dist").glob("github-snake*.svg"):
+              svg = path.read_text()
+              cells = re.findall(r'<rect\b[^>]*class="c(?: [^"]*)?"[^>]*\bx="([0-9.]+)"[^>]*\by="([0-9.]+)"', svg)
+              xs = sorted({float(x) for x,y in cells})
+              ys = sorted({float(y) for x,y in cells})
+              if len(xs) != len(weeks) or len(ys) != 7:
+                  raise RuntimeError(f"Calendar and SVG grid mismatch: {len(xs)} columns, {len(weeks)} weeks, {len(ys)} rows")
+              color = "#8b949e" if "dark" in path.name else "#57606a"
+              labels = []
+              previous = None
+              last_x = -100
+              for i, week in enumerate(weeks):
+                  days = week["contributionDays"]
+                  for day in days:
+                      date = dt.date.fromisoformat(day["date"])
+                      key = (date.year, date.month)
+                      if key != previous:
+                          previous = key
+                          if xs[i] - last_x >= 35 and xs[i] <= xs[-1] - 20:
+                              labels.append(f'<text x="{xs[i]:g}" y="-10">{date:%b}</text>')
+                              last_x = xs[i]
+              for weekday, label in [(1,"Mon"), (3,"Wed"), (5,"Fri")]:
+                  labels.append(f'<text x="-8" y="{ys[weekday]+9:g}" text-anchor="end">{label}</text>')
+              start = dt.date.fromisoformat(weeks[0]["contributionDays"][0]["date"])
+              end = dt.date.fromisoformat(weeks[-1]["contributionDays"][-1]["date"])
+              labels.append(f'<text x="{(xs[0]+xs[-1])/2:g}" y="-28" text-anchor="middle">{start:%d %b %Y} – {end:%d %b %Y}</text>')
+              group = '<g id="calendar-labels" fill="' + color + '" font-family="Arial, sans-serif" font-size="11">' + "".join(labels) + "</g>"
+              # Expand the left margin for weekday names and the top margin for the date range.
+              m = re.search(r'viewBox="([^"]+)"', svg)
+              x,y,w,h = map(float,m.group(1).split())
+              new_x = min(x,-40)
+              new_y = min(y,-44)
+              new_w = w + x - new_x
+              new_h = h + y - new_y
+              svg = svg[:m.start()] + f'viewBox="{new_x:g} {new_y:g} {new_w:g} {new_h:g}"' + svg[m.end():]
+              svg = re.sub(r'(<svg\b[^>]*?\bwidth=")[^"]+(")', lambda m: m[1]+str(int(new_w))+m[2], svg, count=1)
+              svg = re.sub(r'(<svg\b[^>]*?\bheight=")[^"]+(")', lambda m: m[1]+str(int(new_h))+m[2], svg, count=1)
+              path.write_text(svg.replace("</svg>",group+"</svg>"))
+              print(f"Added contribution date labels to {path}")
+          PY
+
       - name: Publish SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
