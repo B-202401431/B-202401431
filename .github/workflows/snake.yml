@@ -114,7 +114,7 @@ jobs:
           if len(avatar_bytes) > 2_000_000:
               raise RuntimeError("Avatar exceeds the size limit")
           with Image.open(io.BytesIO(avatar_bytes)) as im:
-              photo = ImageOps.fit(im.convert("RGB"), (192, 192), method=Image.Resampling.LANCZOS)
+              photo = ImageOps.grayscale(ImageOps.fit(im.convert("RGB"), (256, 256), method=Image.Resampling.LANCZOS)).convert("RGB")
           buffer = io.BytesIO()
           photo.save(buffer, format="PNG", optimize=True)
           encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
@@ -127,15 +127,15 @@ jobs:
               for x in range(24):
                   r, g, b = grid.getpixel((x,y))
                   delay = order[y*24+x] / 575 * 1.12
-                  tiles.append(f'<rect class="pixel" x="{x*5}" y="{y*5}" width="5" height="5" fill="#{r:02x}{g:02x}{b:02x}" style="animation-delay:{delay:.3f}s"/>')
+                  tiles.append(f'<rect class="pixel" x="{x*9}" y="{y*9}" width="9" height="9" fill="#{r:02x}{g:02x}{b:02x}" style="animation-delay:{delay:.3f}s"/>')
           
           name = "Chandan Luhar"
           for theme, fg, muted in [("light","#1f2328","#59636e"),("dark","#f0f6fc","#9198a1")]:
               name_chars = "".join(f'<tspan class="letter" style="animation-delay:{.82+i*.075:.3f}s">{escape(ch)}</tspan>' for i,ch in enumerate(name))
-              svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="170" viewBox="0 0 760 170" role="img" aria-labelledby="title">
+              svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="264" viewBox="0 0 760 264" role="img" aria-labelledby="title">
           <title id="title">Chandan Luhar — Software Engineering, AI/ML, Data Engineering</title>
-          <desc>GitHub profile photo assembles in small pixels before revealing the original photo. The name appears letter by letter.</desc>
-          <defs><clipPath id="portrait"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+          <desc>Black-and-white GitHub profile photo assembles in small pixels before revealing the grayscale portrait. The name appears letter by letter.</desc>
+          <defs><clipPath id="portrait"><circle cx="108" cy="108" r="108"/></clipPath></defs>
           <style>
           .pixel {{ animation: reveal .13s ease-out both; }}
           .mosaic {{ animation: dissolve .30s 1.35s ease-out both; }}
@@ -150,14 +150,14 @@ jobs:
           .mosaic {{ opacity:0; }}
           }}
           </style>
-          <g transform="translate(30 25)" clip-path="url(#portrait)">
+          <g transform="translate(24 24)" clip-path="url(#portrait)">
           <g class="mosaic">{"".join(tiles)}</g>
-          <image class="photo" x="0" y="0" width="120" height="120" href="data:image/png;base64,{encoded}" xlink:href="data:image/png;base64,{encoded}"/>
+          <image class="photo" x="0" y="0" width="216" height="216" href="data:image/png;base64,{encoded}" xlink:href="data:image/png;base64,{encoded}"/>
           </g>
           <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
-          <text x="180" y="68" fill="{fg}" font-size="43" font-weight="650" xml:space="preserve">{name_chars}</text>
-          <text class="subtitle" x="182" y="103" fill="{muted}" font-size="18">Software Engineering · AI/ML · Data Engineering</text>
-          <text class="role" x="182" y="130" fill="{muted}" font-size="15">Engineering student · Google Student Ambassador 2026</text>
+          <text x="270" y="110" fill="{fg}" font-size="43" font-weight="650" xml:space="preserve">{name_chars}</text>
+          <text class="subtitle" x="272" y="145" fill="{muted}" font-size="18">Software Engineering · AI/ML · Data Engineering</text>
+          <text class="role" x="272" y="172" fill="{muted}" font-size="15">Engineering student · Google Student Ambassador 2026</text>
           </g>
           </svg>'''
               path = Path("dist") / f"profile-header-{theme}.svg"
