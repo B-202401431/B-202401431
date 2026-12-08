@@ -114,32 +114,33 @@ jobs:
           if len(avatar_bytes) > 2_000_000:
               raise RuntimeError("Avatar exceeds the size limit")
           with Image.open(io.BytesIO(avatar_bytes)) as im:
-              photo = ImageOps.grayscale(ImageOps.fit(im.convert("RGB"), (256, 256), method=Image.Resampling.LANCZOS)).convert("RGB")
+              photo = ImageOps.fit(im.convert("RGB"), (256, 256), method=Image.Resampling.LANCZOS)
           buffer = io.BytesIO()
-          photo.save(buffer, format="PNG", optimize=True)
+          photo.save(buffer, format="JPEG", quality=90, optimize=True, subsampling=0)
           encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
           grid = photo.resize((24, 24), Image.Resampling.BOX)
           rng = random.Random(431)
           order = list(range(576))
           rng.shuffle(order)
-          tiles = []
+          batches = [[] for _ in range(24)]
           for y in range(24):
               for x in range(24):
                   r, g, b = grid.getpixel((x,y))
-                  delay = order[y*24+x] / 575 * 1.12
-                  tiles.append(f'<rect class="pixel" x="{x*9}" y="{y*9}" width="9" height="9" fill="#{r:02x}{g:02x}{b:02x}" style="animation-delay:{delay:.3f}s"/>')
+                  batch = order[y*24+x] // 24
+                  batches[batch].append(f'<rect x="{x*9}" y="{y*9}" width="9" height="9" fill="#{r:02x}{g:02x}{b:02x}"/>')
+          tiles = "".join(f'<g class="pixel" style="animation-delay:{i*.045:.3f}s">{"".join(batch)}</g>' for i,batch in enumerate(batches))
           
           name = "Chandan Luhar"
           for theme, fg, muted in [("light","#1f2328","#59636e"),("dark","#f0f6fc","#9198a1")]:
               name_chars = "".join(f'<tspan class="letter" style="animation-delay:{.82+i*.075:.3f}s">{escape(ch)}</tspan>' for i,ch in enumerate(name))
               svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="264" viewBox="0 0 760 264" role="img" aria-labelledby="title">
           <title id="title">Chandan Luhar — Software Engineering, AI/ML, Data Engineering</title>
-          <desc>Black-and-white GitHub profile photo assembles in small pixels before revealing the grayscale portrait. The name appears letter by letter.</desc>
+          <desc>Original-color GitHub profile photo assembles in smoothly staggered pixel groups before revealing the full portrait. The name appears letter by letter.</desc>
           <defs><clipPath id="portrait"><circle cx="108" cy="108" r="108"/></clipPath></defs>
           <style>
-          .pixel {{ animation: reveal .13s ease-out both; }}
-          .mosaic {{ animation: dissolve .30s 1.35s ease-out both; }}
-          .photo {{ animation: reveal .30s 1.35s ease-out both; }}
+          .pixel {{ animation: reveal .24s ease-in-out both; }}
+          .mosaic {{ animation: dissolve .42s 1.30s ease-in-out both; }}
+          .photo {{ animation: reveal .42s 1.30s ease-in-out both; }}
           .letter {{ animation: reveal .18s ease-out both; }}
           .subtitle {{ animation: reveal .40s 1.92s ease-out both; }}
           .role {{ animation: reveal .40s 2.14s ease-out both; }}
@@ -151,8 +152,8 @@ jobs:
           }}
           </style>
           <g transform="translate(24 24)" clip-path="url(#portrait)">
-          <g class="mosaic">{"".join(tiles)}</g>
-          <image class="photo" x="0" y="0" width="216" height="216" href="data:image/png;base64,{encoded}" xlink:href="data:image/png;base64,{encoded}"/>
+          <g class="mosaic">{tiles}</g>
+          <image class="photo" x="0" y="0" width="216" height="216" xlink:href="data:image/jpeg;base64,{encoded}"/>
           </g>
           <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
           <text x="270" y="110" fill="{fg}" font-size="43" font-weight="650" xml:space="preserve">{name_chars}</text>
