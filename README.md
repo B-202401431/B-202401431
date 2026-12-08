@@ -12,8 +12,7 @@ I am pursuing a B.Tech in Information and Communication Technology with a minor 
 {
   "education": "B.Tech ICT with a minor in Computational Science",
   "cpi": 9.3,
-  "interests": ["Software Engineering", "AI/ML", "Data Engineering"],
-  "currentlyLearning": ["Full-Stack Development", "DSA", "Machine Learning"]
+  "interests": ["Software Engineering", "AI/ML", "Data Engineering", "Full-Stack Development"]
 }
 ```
 
@@ -22,12 +21,12 @@ I am pursuing a B.Tech in Information and Communication Technology with a minor 
 | Domain | Technologies |
 | :--- | :--- |
 | Programming languages | <img src="https://skillicons.dev/icons?i=c,cpp,py,js,ts" alt="C, C++, Python, JavaScript, TypeScript" height="30" /> <br> C · C++ · Python · JavaScript · TypeScript · SQL |
-| Frontend development | <img src="https://skillicons.dev/icons?i=html,css,react,vite" alt="HTML, CSS, React, Vite" height="30" /> <br> HTML · CSS · React · Vite · Monaco Editor |
+| Frontend development | <img src="https://skillicons.dev/icons?i=html,css,react,vite,tailwind" alt="HTML, CSS, React, Vite, Tailwind CSS" height="30" /> <br> HTML · CSS · React · Vite · Monaco Editor · Tailwind CSS |
 | Real-time systems | Yjs · CRDTs · WebSockets |
-| Backend development | <img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" height="30" /> <br> FastAPI |
+| Backend development | <img src="https://skillicons.dev/icons?i=fastapi,nodejs,express" alt="FastAPI, Node.js, Express.js" height="30" /> <br> FastAPI · Node.js · Express.js · REST APIs · Authentication |
 | AI/ML & data | NumPy · Pandas · scikit-learn · Synthetic data generation |
-| Databases | <img src="https://skillicons.dev/icons?i=postgres,mysql" alt="PostgreSQL, MySQL" height="30" /> <br> PostgreSQL · MySQL |
-| Developer tools | <img src="https://skillicons.dev/icons?i=git,github,docker,linux,vscode" alt="Git, GitHub, Docker, Linux, VS Code" height="30" /> <br> Git · GitHub · Docker · Linux · VS Code |
+| Databases & ORM | <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,prisma" alt="PostgreSQL, MySQL, MongoDB, Prisma" height="30" /> <br> PostgreSQL · MySQL · MongoDB · Prisma |
+| Developer tools | <img src="https://skillicons.dev/icons?i=git,github,docker,linux,vscode" alt="Git, GitHub, Docker, Linux, VS Code" height="30" /> <br> Git · GitHub · Docker · Linux · VS Code · Web deployment |
 | Software testing | <img src="https://skillicons.dev/icons?i=vitest" alt="Vitest" height="30" /> <br> Vitest · pytest · Unit testing · Integration testing · Mutation testing |
 | CS fundamentals | Data Structures & Algorithms · OOP · DBMS · Computer Networks · Software Engineering |
 
@@ -46,18 +45,7 @@ I am pursuing a B.Tech in Information and Communication Technology with a minor 
 - **Academic achievements** — ACPC Merit Rank 19 in Gujarat; ranked 8th in CT216.
 - **Research** — Co-authored *Game-Theoretic Reasoning-Plane Assisted Semantic Networking for Multi-Node Systems*, accepted at an IEEE conference hosted at IIT Roorkee.
 
-## Currently Learning
-
-**Full-Stack Web Development** — [Complete Web Development Course · Chai aur Code / Hitesh Choudhary](https://www.udemy.com/course/web-dev-master/) (in progress)
-
-<img src="https://skillicons.dev/icons?i=tailwind,nodejs,express,mongodb,prisma" alt="Tailwind CSS, Node.js, Express.js, MongoDB, Prisma" height="36" />
-
-- Tailwind CSS, Node.js, Express.js, MongoDB and Prisma
-- REST API development, authentication and deployment
-- Data structures, algorithms and problem-solving
-- Applied machine learning and data engineering
-
-## Contribution Snake
+## GitHub Contributions
 
 <p align="center">
   <picture>
