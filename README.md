@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="https://avatars.githubusercontent.com/u/197799919?v=4" alt="Chandan Luhar's GitHub profile photo" width="150" />
-</p>
-
-<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/B-202401431/B-202401431/output/profile-header-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/B-202401431/B-202401431/output/profile-header-light.svg" />
